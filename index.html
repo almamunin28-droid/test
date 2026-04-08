@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FatFood | Smart Restaurant Ordering</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <a href="/" class="logo">
+            <ion-icon name="restaurant"></ion-icon>
+            <span>FatFood</span>
+        </a>
+
+        <nav class="top-links">
+            <a href="#menu">Menu</a>
+            <a href="#tracking">Track Order</a>
+            <a href="#reviews">Reviews</a>
+        </nav>
+
+        <div class="top-actions">
+            <label class="search-bar" for="searchInput">
+                <ion-icon name="search-outline"></ion-icon>
+                <input type="text" id="searchInput" placeholder="Search dishes, tags, or flavors">
+            </label>
+            <button class="cart-button" id="cartOpenBtn" type="button">
+                <ion-icon name="cart-outline"></ion-icon>
+                <span>Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Fast table ordering with live updates</span>
+                <h1>Fresh food, live kitchen tracking, and a smoother dine-in experience.</h1>
+                <p>Browse the latest menu, place your order in seconds, and follow its status from pending to ready without calling staff over.</p>
+                <div class="hero-actions">
+                    <button class="btn" id="heroOrderBtn" type="button">Start Ordering</button>
+                    <button class="btn btn-secondary" id="heroTrackBtn" type="button">Track Existing Order</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <strong id="heroMenuCount">0</strong>
+                        <span>menu items</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>Live</strong>
+                        <span>order tracking</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>Mobile</strong>
+                        <span>friendly checkout</span>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="hero-panel">
+                <h2>Featured Selections</h2>
+                <p>Showcasing today’s standout dishes, updated in real time from the restaurant dashboard to keep guests informed of the latest specials.</p>
+                <div class="featured-list" id="featuredList"></div>
+            </aside>
+        </section>
+
+        <section class="menu-section" id="menu">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Menu</span>
+                    <h2>Choose what you want</h2>
+                </div>
+                <div class="menu-meta">
+                    <span id="menuSummary">Loading menu...</span>
+                </div>
+            </div>
+
+            <div class="category-card-grid" id="categoryCardGrid"></div>
+            <div class="filters" id="categoryFilters"></div>
+            <div class="menu-container" id="menuContainer"></div>
+        </section>
+
+        <section class="tracking-section" id="tracking">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Tracking</span>
+                    <h2>Follow your order live</h2>
+                </div>
+            </div>
+
+            <div class="tracking-layout">
+                <form class="tracking-form" id="trackingForm">
+                    <label for="trackingInput">Tracking code</label>
+                    <div class="tracking-row">
+                        <input id="trackingInput" type="text" placeholder="Example: TRK-ABC123" autocomplete="off">
+                        <button class="btn" type="submit">Track</button>
+                    </div>
+                    <p class="helper-text">We save your most recent code on this device so you can come back and keep checking.</p>
+                </form>
+
+                <div class="tracking-card" id="trackingCard">
+                    <div class="empty-state">Enter a tracking code to see your order status.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews-section" id="reviews">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Customer feedback</span>
+                    <h2>Recent reviews</h2>
+                </div>
+            </div>
+            <div class="reviews-grid" id="reviewsContainer"></div>
+        </section>
+    </main>
+
+    <div class="mobile-cart-bar">
+        <div>
+            <strong id="mobileCartCount">0 items</strong>
+            <span id="mobileCartTotal">BDT 0.00</span>
+        </div>
+        <button class="btn" id="mobileCartOpenBtn" type="button">Open Cart</button>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <div>
+                <span class="eyebrow">Current order</span>
+                <h2>Your cart</h2>
+            </div>
+            <button class="icon-button" id="cartCloseBtn" type="button">
+                <ion-icon name="close-outline"></ion-icon>
+            </button>
+        </div>
+
+        <div class="cart-items" id="cartItemsContainer">
+            <div class="empty-cart-msg">Your cart is empty.</div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cartTotalPrice">BDT 0.00</strong>
+            </div>
+            <button class="btn checkout-btn" id="checkoutBtn" type="button">Proceed to checkout</button>
+        </div>
+    </aside>
+
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <span class="eyebrow">Checkout</span>
+                    <h2>Confirm your order</h2>
+                </div>
+                <button class="icon-button" id="closeModalBtn" type="button">
+                    <ion-icon name="close-outline"></ion-icon>
+                </button>
+            </div>
+
+            <form id="orderForm" class="stack-form">
+                <div class="form-group">
+                    <label for="customerName">Your name</label>
+                    <input type="text" id="customerName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="tableNumber">Table number</label>
+                    <input type="number" id="tableNumber" required placeholder="12" min="1">
+                </div>
+                <div class="form-group">
+                    <label for="orderNotes">Special instructions</label>
+                    <textarea id="orderNotes" rows="3" placeholder="No onions, extra sauce, less spicy..."></textarea>
+                </div>
+                <button class="btn checkout-btn" type="submit">Place order</button>
+            </form>
+
+            <div class="success-message" id="successMessage">
+                <ion-icon name="checkmark-circle" class="success-icon"></ion-icon>
+                <h3>Order placed successfully</h3>
+                <p id="successTrackingText"></p>
+                <div class="success-actions">
+                    <button class="btn" id="trackNewOrderBtn" type="button">Track this order</button>
+                    <button class="btn btn-secondary" id="continueShoppingBtn" type="button">Continue browsing</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="site-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
